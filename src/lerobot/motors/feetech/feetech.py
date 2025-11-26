@@ -67,7 +67,7 @@ class TorqueMode(Enum):
 
 
 def _split_into_byte_chunks(value: int, length: int) -> list[int]:
-    import scservo_sdk as scs
+    import scservo_sdk as scs # type: ignore  # noqa: I001
 
     if length == 1:
         data = [value]
@@ -295,19 +295,31 @@ class FeetechMotorsBus(MotorsBus):
 
     def disable_torque(self, motors: str | list[str] | None = None, num_retry: int = 0) -> None:
         for motor in self._get_motors_list(motors):
-            self.write("Torque_Enable", motor, TorqueMode.DISABLED.value, num_retry=num_retry)
-            self.write("Lock", motor, 0, num_retry=num_retry)
+            try:
+                self.write("Torque_Enable", motor, TorqueMode.DISABLED.value, num_retry=num_retry)
+                self.write("Lock", motor, 0, num_retry=num_retry)
+            except Exception as e:  # noqa: BLE001
+                logger.warning(f"Failed to disable torque on {motor} ({self.port}): {e}")
 
     def _disable_torque(self, motor_id: int, model: str, num_retry: int = 0) -> None:
         addr, length = get_address(self.model_ctrl_table, model, "Torque_Enable")
-        self._write(addr, length, motor_id, TorqueMode.DISABLED.value, num_retry=num_retry)
+        try:
+            self._write(addr, length, motor_id, TorqueMode.DISABLED.value, num_retry=num_retry)
+        except Exception as e:  # noqa: BLE001
+            logger.warning(f"Failed to disable torque on id={motor_id} ({self.port}): {e}")
         addr, length = get_address(self.model_ctrl_table, model, "Lock")
-        self._write(addr, length, motor_id, 0, num_retry=num_retry)
+        try:
+            self._write(addr, length, motor_id, 0, num_retry=num_retry)
+        except Exception as e:  # noqa: BLE001
+            logger.warning(f"Failed to unlock id={motor_id} ({self.port}): {e}")
 
     def enable_torque(self, motors: str | list[str] | None = None, num_retry: int = 0) -> None:
         for motor in self._get_motors_list(motors):
-            self.write("Torque_Enable", motor, TorqueMode.ENABLED.value, num_retry=num_retry)
-            self.write("Lock", motor, 1, num_retry=num_retry)
+            try:
+                self.write("Torque_Enable", motor, TorqueMode.ENABLED.value, num_retry=num_retry)
+                self.write("Lock", motor, 1, num_retry=num_retry)
+            except Exception as e:  # noqa: BLE001
+                logger.warning(f"Failed to enable torque on {motor} ({self.port}): {e}")
 
     def _encode_sign(self, data_name: str, ids_values: dict[int, int]) -> dict[int, int]:
         for id_ in ids_values:

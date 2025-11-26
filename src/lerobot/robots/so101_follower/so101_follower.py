@@ -45,16 +45,32 @@ class SO101Follower(Robot):
     def __init__(self, config: SO101FollowerConfig):
         super().__init__(config)
         self.config = config
-        norm_mode_body = MotorNormMode.DEGREES if config.use_degrees else MotorNormMode.RANGE_M100_100
-        self.bus = FeetechMotorsBus(
-            port=self.config.port,
+        norm_mode = MotorNormMode.DEGREES if config.use_degrees else MotorNormMode.RANGE_M100_100
+
+# 左腕
+        self.left_arm_bus = FeetechMotorsBus(
+            port=self.config.left_port,
             motors={
-                "shoulder_pan": Motor(1, "sts3215", norm_mode_body),
-                "shoulder_lift": Motor(2, "sts3215", norm_mode_body),
-                "elbow_flex": Motor(3, "sts3215", norm_mode_body),
-                "wrist_flex": Motor(4, "sts3215", norm_mode_body),
-                "wrist_roll": Motor(5, "sts3215", norm_mode_body),
-                "gripper": Motor(6, "sts3215", MotorNormMode.RANGE_0_100),
+                "shoulder_pan_l": Motor(1, "sts3215", norm_mode),
+                "shoulder_lift_l": Motor(2, "sts3215", norm_mode),
+                "elbow_flex_l": Motor(3, "sts3215", norm_mode),
+                "wrist_flex_l": Motor(4, "sts3215", norm_mode),
+                "wrist_roll_l": Motor(5, "sts3215", norm_mode),
+                "gripper_l": Motor(6, "sts3215", MotorNormMode.RANGE_0_100),
+            },
+            calibration=self.calibration,
+        )
+
+        # 右腕
+        self.right_arm_bus = FeetechMotorsBus(
+            port=self.config.right_port,
+            motors={
+                "shoulder_pan_r": Motor(1, "sts3215", norm_mode),
+                "shoulder_lift_r": Motor(2, "sts3215", norm_mode),
+                "elbow_flex_r": Motor(3, "sts3215", norm_mode),
+                "wrist_flex_r": Motor(4, "sts3215", norm_mode),
+                "wrist_roll_r": Motor(5, "sts3215", norm_mode),
+                "gripper_r": Motor(6, "sts3215", MotorNormMode.RANGE_0_100),
             },
             calibration=self.calibration,
         )

@@ -25,7 +25,8 @@ from ..config import RobotConfig
 @dataclass
 class SO101FollowerConfig(RobotConfig):
     # Port to connect to the arm
-    port: str
+    left_port: str
+    right_port: str
 
     disable_torque_on_disconnect: bool = True
 

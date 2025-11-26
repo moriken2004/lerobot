@@ -62,7 +62,9 @@ from lerobot.robots import (  # noqa: F401
     make_robot_from_config,
     so100_follower,
     so101_follower,
+    so101_follower_dual,
 )
+from lerobot.robots.so101_follower import so101_follower_dual_7dof  # noqa: F401
 from lerobot.teleoperators import (  # noqa: F401
     Teleoperator,
     TeleoperatorConfig,
@@ -71,7 +73,9 @@ from lerobot.teleoperators import (  # noqa: F401
     make_teleoperator_from_config,
     so100_leader,
     so101_leader,
+    so101_leader_dual,
 )
+from lerobot.teleoperators.so101_leader import so101_leader_dual_7dof  # noqa: F401
 from lerobot.teleoperators.keyboard.teleop_keyboard import KeyboardTeleop
 from lerobot.utils.control_utils import (
     init_keyboard_listener,
@@ -300,9 +304,12 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
     # Load pretrained policy
     policy = None if cfg.policy is None else make_policy(cfg.policy, ds_meta=dataset.meta)
 
-    robot.connect()
+    # follower／ソフトロボットはキャリブレーション済みとみなしてスキップ
+    robot.connect(calibrate=False)
+
     if teleop is not None:
-        teleop.connect()
+        # leader／入力デバイスもキャリブレーションしない
+        teleop.connect(calibrate=False)
 
     listener, events = init_keyboard_listener()
 

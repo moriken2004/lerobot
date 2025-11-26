@@ -33,7 +33,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from pprint import pformat
 
-import draccus
+import draccus  # type: ignore
 
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
 from lerobot.robots import (  # noqa: F401
@@ -44,6 +44,7 @@ from lerobot.robots import (  # noqa: F401
     make_robot_from_config,
     so100_follower,
     so101_follower,
+    so101_follower_dual,
 )
 from lerobot.utils.robot_utils import busy_wait
 from lerobot.utils.utils import (
@@ -68,8 +69,8 @@ class DatasetReplayConfig:
 class ReplayConfig:
     robot: RobotConfig
     dataset: DatasetReplayConfig
-    # Use vocal synthesis to read events.
-    play_sounds: bool = True
+    # Use vocal synthesis to read events (default: off).
+    play_sounds: bool = False
 
 
 @draccus.wrap()
@@ -82,7 +83,9 @@ def replay(cfg: ReplayConfig):
     actions = dataset.hf_dataset.select_columns("action")
     robot.connect()
 
-    log_say("Replaying episode", cfg.play_sounds, blocking=True)
+    # Announce replay only if play_sounds=True
+    if cfg.play_sounds:
+        log_say("Replaying episode", cfg.play_sounds, blocking=True)
     for idx in range(dataset.num_frames):
         start_episode_t = time.perf_counter()
 

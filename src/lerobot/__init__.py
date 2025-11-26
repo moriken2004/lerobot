@@ -177,6 +177,7 @@ available_robots = [
     "aloha",
     "so100",
     "so101",
+    "so101_dual",
 ]
 
 # lists all available cameras from `lerobot/robot_devices/cameras`

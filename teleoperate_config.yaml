@@ -1,0 +1,30 @@
+# LeRobot Teleoperation Configuration
+# センサー不良モーターの温度監視を除外する設定
+
+# Robot configuration
+robot:
+  type: so101_follower_dual_7dof
+  leader_port_left: /dev/tty.usbmodem59700732671
+  leader_port_right: /dev/tty.usbmodem5A460844901
+  follower_port_left: /dev/tty.usbmodem5A460838061
+  follower_port_right: /dev/tty.usbmodem5A460856121
+
+# Teleoperation settings
+fps: 30
+
+# Temperature monitoring settings
+warn_temp_c: 55              # 警告閾値 (°C)
+stop_temp_c: 70              # 停止閾値 (°C)
+min_valid_temp_c: -20        # 有効な温度の最小値
+max_valid_temp_c: 100        # 有効な温度の最大値
+temp_poll_sec: 1.0           # 温度チェック間隔 (秒)
+overheat_duration_sec: 3.0   # 停止閾値超過が何秒継続したら停止するか
+
+# 温度監視から除外するモーター（センサー不良）
+ignored_temp_motors:
+  - elbow_flex_l      # 85°Cなどの異常値を報告
+  - wrist_flex_r      # 58°Cなどの異常値を報告
+  - shoulder_lift_l   # 57°Cなどの異常値を報告（実際には熱くない）
+
+# 急激な温度変化検出（センサーグリッチ対策）
+max_temp_jump_c: 30          # 前回から+30°C以上の上昇を異常値として除外

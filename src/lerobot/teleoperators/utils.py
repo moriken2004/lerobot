@@ -33,6 +33,15 @@ def make_teleoperator_from_config(config: TeleoperatorConfig) -> Teleoperator:
         from .so101_leader import SO101Leader
 
         return SO101Leader(config)
+    
+    elif config.type == "so101_leader_dual":        # ←★ 追加
+        from .so101_leader.so101_leader_dual import SO101LeaderDual
+        return SO101LeaderDual(config)
+
+    elif config.type == "so101_leader_dual_7dof":
+        from .so101_leader.so101_leader_dual_7dof import SO101LeaderDual7Dof
+        return SO101LeaderDual7Dof(config)
+
     elif config.type == "stretch3":
         from .stretch3_gamepad import Stretch3GamePad
 

@@ -24,7 +24,9 @@ python -m lerobot.calibrate \
     --teleop.id=blue
 ```
 """
-
+# すでにある import 群の下あたりに 1 行追加
+import importlib
+importlib.import_module("lerobot.robots.so101_follower_dual")   # ←★これを追加
 import logging
 from dataclasses import asdict, dataclass
 from pprint import pformat

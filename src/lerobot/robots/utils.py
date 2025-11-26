@@ -37,9 +37,18 @@ def make_robot_from_config(config: RobotConfig) -> Robot:
         from .so101_follower import SO101Follower
 
         return SO101Follower(config)
+    
+    elif config.type == "so101_follower_dual":
+        from .so101_follower.so101_follower_dual import SO101FollowerDual
+        return SO101FollowerDual(config)
+
+    elif config.type == "so101_follower_dual_7dof":
+        from .so101_follower.so101_follower_dual_7dof import SO101FollowerDual7Dof
+        return SO101FollowerDual7Dof(config)
+
     elif config.type == "lekiwi":
         from .lekiwi import LeKiwi
-
+    
         return LeKiwi(config)
     elif config.type == "stretch3":
         from .stretch3 import Stretch3Robot

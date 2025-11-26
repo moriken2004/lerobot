@@ -216,22 +216,39 @@ class RangeSlider:
 
 
 class RangeFinderGUI:
-    def __init__(self, bus: MotorsBus, groups: dict[str, list[str]] | None = None):
+    def __init__(
+        self,
+        buses: dict[str, MotorsBus],      # {"left": left_bus, "right": right_bus}
+        groups: dict[str, list[str]] | None = None,
+    ):
         import pygame
 
-        self.bus = bus
-        self.groups = groups if groups is not None else {"all": list(bus.motors)}
+        self.buses = buses                           # ① 複数バスを保持
+        all_motors = [m for bus in buses.values() for m in bus.motors]
+
+        # ② groups が渡されなければ "all" グループを作る
+        if groups is None:
+            groups = {"all": all_motors}
+        self.groups = groups
         self.group_names = list(groups)
         self.current_group = self.group_names[0]
 
-        if not bus.is_connected:
-            bus.connect()
+        # ③ 各バスに接続しつつ、キャリブレーションと present 値を統合
+        self.calibration: dict[str, MotorCalibration] = {}
+        self.res_table: dict[str, int] = {}          # モデル→分解能
+        self.present_cache: dict[str, int] = {}
 
-        self.calibration = bus.read_calibration()
-        self.res_table = bus.model_resolution_table
-        self.present_cache = {
-            m: bus.read("Present_Position", m, normalize=False) for motors in groups.values() for m in motors
-        }
+        for bus in buses.values():
+            if not bus.is_connected:
+                bus.connect()
+
+            # キャリブ・分解能をマージ
+            self.calibration.update(bus.read_calibration())
+            self.res_table.update(bus.model_resolution_table)
+
+            # 最新位置を取得
+            for m in bus.motors:
+                self.present_cache[m] = bus.read("Present_Position", m, normalize=False)
 
         pygame.init()
         self.font = pygame.font.Font(None, FONT_SIZE)

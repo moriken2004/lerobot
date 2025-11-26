@@ -26,7 +26,7 @@ python -m lerobot.setup_motors \
 
 from dataclasses import dataclass
 
-import draccus
+import draccus  # type: ignore
 
 from lerobot.robots import (  # noqa: F401
     RobotConfig,
@@ -51,6 +51,10 @@ COMPATIBLE_DEVICES = [
     "so100_leader",
     "so101_follower",
     "so101_leader",
+    "so101_follower_dual",
+    "so101_leader_dual",
+    "so101_follower_dual_7dof",
+    "so101_leader_dual_7dof",
     "lekiwi",
 ]
 
@@ -59,6 +63,8 @@ COMPATIBLE_DEVICES = [
 class SetupConfig:
     teleop: TeleoperatorConfig | None = None
     robot: RobotConfig | None = None
+    # 追加：--only_motor MOTOR_LABEL を渡すと、そのラベルのみ振り直す
+    only_motor: str | None = None
 
     def __post_init__(self):
         if bool(self.teleop) == bool(self.robot):
@@ -77,7 +83,11 @@ def setup_motors(cfg: SetupConfig):
     else:
         device = make_teleoperator_from_config(cfg.device)
 
-    device.setup_motors()
+    # もし only_motor が指定されていればそれだけを設定
+    if cfg.only_motor:
+        device.setup_motors(motor=cfg.only_motor)
+    else:
+        device.setup_motors()
 
 
 if __name__ == "__main__":
