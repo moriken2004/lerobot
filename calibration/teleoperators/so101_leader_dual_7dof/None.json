@@ -1,0 +1,100 @@
+{
+    "R_shoulder_pan": {
+        "id": 1,
+        "drive_mode": 0,
+        "homing_offset": 1196,
+        "range_min": 702,
+        "range_max": 3385
+    },
+    "R_shoulder_lift": {
+        "id": 2,
+        "drive_mode": 0,
+        "homing_offset": 1059,
+        "range_min": 847,
+        "range_max": 3233
+    },
+    "R_elbow_flex": {
+        "id": 3,
+        "drive_mode": 0,
+        "homing_offset": -1075,
+        "range_min": 858,
+        "range_max": 3081
+    },
+    "R_wrist_flex": {
+        "id": 4,
+        "drive_mode": 0,
+        "homing_offset": 13,
+        "range_min": 838,
+        "range_max": 3196
+    },
+    "R_wrist_roll": {
+        "id": 5,
+        "drive_mode": 0,
+        "homing_offset": 83,
+        "range_min": 126,
+        "range_max": 3936
+    },
+    "R_gripper": {
+        "id": 6,
+        "drive_mode": 0,
+        "homing_offset": -1198,
+        "range_min": 2003,
+        "range_max": 3288
+    },
+    "R_extra_joint": {
+        "id": 7,
+        "drive_mode": 0,
+        "homing_offset": 2032,
+        "range_min": 724,
+        "range_max": 3439
+    },
+    "L_shoulder_pan": {
+        "id": 1,
+        "drive_mode": 0,
+        "homing_offset": 5,
+        "range_min": 713,
+        "range_max": 3443
+    },
+    "L_shoulder_lift": {
+        "id": 2,
+        "drive_mode": 0,
+        "homing_offset": 760,
+        "range_min": 822,
+        "range_max": 3219
+    },
+    "L_elbow_flex": {
+        "id": 3,
+        "drive_mode": 0,
+        "homing_offset": -1347,
+        "range_min": 807,
+        "range_max": 3018
+    },
+    "L_wrist_flex": {
+        "id": 4,
+        "drive_mode": 0,
+        "homing_offset": 50,
+        "range_min": 888,
+        "range_max": 3181
+    },
+    "L_wrist_roll": {
+        "id": 5,
+        "drive_mode": 0,
+        "homing_offset": 9,
+        "range_min": 119,
+        "range_max": 3943
+    },
+    "L_gripper": {
+        "id": 6,
+        "drive_mode": 0,
+        "homing_offset": -141,
+        "range_min": 2018,
+        "range_max": 3311
+    },
+    "L_extra_joint": {
+        "id": 7,
+        "drive_mode": 0,
+        "homing_offset": 2042,
+        "range_min": 748,
+        "range_max": 3469
+    }
+}
